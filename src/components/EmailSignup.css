@@ -1,0 +1,300 @@
+.email-signup {
+  text-align: center;
+  padding: 100px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.email-signup::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: pulse-background 4s ease-in-out infinite;
+}
+
+.email-signup h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #f5f0e8 0%, #e8d5b7 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 15px;
+  letter-spacing: 0.04em;
+  animation: slideUp 1s ease-out;
+}
+
+.signup-subtitle {
+  font-size: clamp(1.05rem, 2.5vw, 1.2rem);
+  color: rgba(245, 240, 232, 0.8);
+  margin-bottom: 50px;
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  animation: slideUp 1s ease-out 0.2s both;
+}
+
+.signup-form {
+  margin: 0 auto;
+}
+
+.input-wrapper {
+  display: flex;
+  gap: 15px;
+  max-width: 650px;
+  margin: 0 auto 20px;
+  flex-wrap: wrap;
+  justify-content: center;
+  animation: slideUp 1s ease-out 0.4s both;
+}
+
+.email-input {
+  flex: 1;
+  min-width: 260px;
+  padding: 20px 30px;
+  font-size: 1rem;
+  font-family: 'Montserrat', sans-serif;
+  background: rgba(245, 240, 232, 0.08);
+  border: 2px solid rgba(212, 175, 55, 0.25);
+  border-radius: 50px;
+  color: var(--cream);
+  outline: none;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  backdrop-filter: blur(15px);
+  position: relative;
+}
+
+.email-input::placeholder {
+  color: rgba(245, 240, 232, 0.45);
+}
+
+.email-input:focus {
+  border-color: var(--gold);
+  background: rgba(245, 240, 232, 0.12);
+  box-shadow: 0 0 0 5px rgba(212, 175, 55, 0.15),
+              0 15px 40px rgba(212, 175, 55, 0.25);
+  transform: translateY(-2px);
+}
+
+.submit-btn {
+  padding: 20px 50px;
+  font-size: 1rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #d4af37 100%);
+  background-size: 200% auto;
+  color: var(--deep-brown);
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  box-shadow: 0 15px 40px rgba(212, 175, 55, 0.4),
+              inset 0 2px 0 rgba(255, 255, 255, 0.4);
+  white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+}
+
+.submit-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.submit-btn:hover::before {
+  left: 100%;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 50px rgba(212, 175, 55, 0.5),
+              inset 0 2px 0 rgba(255, 255, 255, 0.4),
+              0 0 30px rgba(212, 175, 55, 0.3);
+  background-position: 200% auto;
+}
+
+.submit-btn:active {
+  transform: translateY(-1px);
+}
+
+.status-message {
+  padding: 15px 25px;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-top: 15px;
+  animation: slideUp 0.4s ease-out;
+}
+
+.status-message.success {
+  background: rgba(76, 175, 80, 0.2);
+  border: 1.5px solid rgba(76, 175, 80, 0.6);
+  color: #90ee90;
+}
+
+.status-message.error {
+  background: rgba(244, 67, 54, 0.2);
+  border: 1.5px solid rgba(244, 67, 54, 0.6);
+  color: #ff9999;
+}
+
+.tea-icons {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 70px;
+  font-size: 3rem;
+  opacity: 0.25;
+}
+
+.tea-icon {
+  animation: float 3.5s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.tea-icon:nth-child(2) {
+  animation-delay: 0.5s;
+}
+
+.tea-icon:nth-child(3) {
+  animation-delay: 1s;
+}
+
+.email-signup:hover .tea-icon {
+  opacity: 0.35;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes pulse-background {
+  0%, 100% {
+    opacity: 0.08;
+    transform: translateX(-50%) scale(1);
+  }
+  50% {
+    opacity: 0.15;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+@media (max-width: 768px) {
+  .email-signup {
+    padding: 60px 20px;
+  }
+
+  .email-signup::before {
+    width: 400px;
+    height: 400px;
+  }
+
+  .input-wrapper {
+    gap: 10px;
+  }
+
+  .email-input {
+    min-width: 200px;
+    padding: 15px 20px;
+  }
+
+  .submit-btn {
+    padding: 15px 30px;
+  }
+
+  .tea-icons {
+    gap: 25px;
+    margin-top: 50px;
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .email-signup {
+    padding: 60px 20px;
+  }
+
+  .input-wrapper {
+    flex-direction: column;
+    gap: 15px;
+    max-width: 100%;
+  }
+
+  .email-input {
+    min-width: 100%;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+
+  .tea-icons {
+    margin-top: 50px;
+    gap: 25px;
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .email-signup {
+    padding: 50px 15px;
+  }
+
+  .signup-subtitle {
+    margin-bottom: 35px;
+  }
+
+  .email-input,
+  .submit-btn {
+    padding: 16px 20px;
+    font-size: 0.95rem;
+  }
+
+  .tea-icons {
+    gap: 20px;
+    font-size: 1.8rem;
+  }
+}

@@ -1,0 +1,150 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.parallax-bg-1,
+.parallax-bg-2,
+.parallax-pattern {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  z-index: -1;
+}
+
+.parallax-bg-1 {
+  background: linear-gradient(135deg, #0f0c0a 0%, #2d1810 50%, #0f0c0a 100%);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+.parallax-bg-2 {
+  background: 
+    radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.25) 0%, transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(184, 115, 51, 0.2) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(92, 46, 58, 0.15) 0%, transparent 70%);
+}
+
+.parallax-pattern {
+  background-image: 
+    repeating-linear-gradient(45deg, transparent, transparent 100px, rgba(212, 175, 55, 0.05) 100px, rgba(212, 175, 55, 0.05) 200px),
+    repeating-linear-gradient(-45deg, transparent, transparent 100px, rgba(184, 115, 51, 0.03) 100px, rgba(184, 115, 51, 0.03) 200px);
+  opacity: 0.7;
+}
+
+.content-wrapper {
+  position: relative;
+  z-index: 1;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 20px;
+  padding-top: 70px;
+}
+
+.floating-elements {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.tea-leaf {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  opacity: 0.2;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.8) 0%, rgba(184, 115, 51, 0.6) 50%, rgba(92, 46, 58, 0.4) 100%);
+  clip-path: ellipse(40% 50% at 50% 50%);
+  filter: blur(2px);
+}
+
+.leaf-1 {
+  top: 15%;
+  left: 10%;
+  width: 100px;
+  height: 100px;
+  animation: float 6s ease-in-out infinite;
+}
+
+.leaf-2 {
+  top: 60%;
+  right: 15%;
+  width: 60px;
+  height: 60px;
+  animation: float 8s ease-in-out infinite 1s;
+}
+
+.leaf-3 {
+  top: 40%;
+  left: 75%;
+  width: 80px;
+  height: 80px;
+  animation: float 7s ease-in-out infinite 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.footer {
+  text-align: center;
+  padding: 50px 20px;
+  margin-top: 100px;
+  border-top: 1px solid rgba(212, 175, 55, 0.3);
+  font-size: 0.9rem;
+  color: rgba(245, 240, 232, 0.65);
+  font-family: 'Montserrat', sans-serif;
+  background: linear-gradient(180deg, transparent, rgba(61, 40, 23, 0.2));
+}
+
+@media (max-width: 768px) {
+  .tea-leaf {
+    width: 40px;
+    height: 40px;
+  }
+
+  .leaf-1 {
+    width: 60px;
+    height: 50px;
+  }
+
+  .footer {
+    margin-top: 60px;
+    padding: 30px 20px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .content-wrapper {
+    padding: 0 15px;
+  }
+
+  .tea-leaf {
+    opacity: 0.1;
+  }
+}
