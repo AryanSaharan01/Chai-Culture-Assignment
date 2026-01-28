@@ -11,8 +11,8 @@ const Hero = () => {
   return (
     <section className={`hero ${isVisible ? 'visible' : ''}`}>
       <div className="logo-container">
-        <div className="logo">RC</div>
-        <div className="logo-subtitle">Royal Chai</div>
+        <div className="logo">Cԋαι Cυʅƚυɾҽ</div>
+        {/* <div className="logo-subtitle">Royal Chai</div> */}
         <div className="logo-underline"></div>
       </div>
 

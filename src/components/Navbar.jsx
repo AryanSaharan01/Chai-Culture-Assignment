@@ -28,7 +28,7 @@ const Navbar = () => {
         {/* Logo */}
         <div className="navbar-logo" onClick={() => handleNavClick('hero')}>
           <span className="logo-icon">🍵</span>
-          <span className="logo-text">Royal Chai</span>
+          <span className="logo-text">Cԋαι Cυʅƚυɾҽ</span>
         </div>
 
         {/* Desktop Navigation */}

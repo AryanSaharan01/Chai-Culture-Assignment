@@ -247,6 +247,10 @@
   .logo {
     letter-spacing: 0.1em;
   }
+   
+  .logo-container{
+    margin-top: 25px;
+  }
 
   .tagline {
     margin: 25px 0;
